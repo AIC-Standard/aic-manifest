@@ -6,7 +6,7 @@ aic.json is an open standard that lets website owners declare their identity, au
 
 ## Quick start
 
-1. Generate your `aic.json` using the [generator tool](https://capsgraph.com) or create one manually
+1. Generate your `aic.json` using the [generator tool](https://aic-manifest.org) or create one manually
 2. Add it to your site:
 
 ```html
