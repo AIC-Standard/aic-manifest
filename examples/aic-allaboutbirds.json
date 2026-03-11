@@ -1,0 +1,625 @@
+{
+  "$schema": "https://aic-manifest.org/schema/v2.0.0/aic.json",
+  "spec_version": "2.0.0",
+  "generated": "2026-03-10T00:00:00Z",
+  "_comment": "Canonical location: /.well-known/aic.json",
+  "identity": {
+    "name": "All About Birds",
+    "short_description": "Free online bird guide and birding resource from the Cornell Lab of Ornithology",
+    "long_description": "All About Birds is the Cornell Lab of Ornithology's comprehensive, free guide to over 700 North American bird species. It provides identification help (photos, sounds, range maps), life history, conservation status, and birding tips. Used by 21+ million people annually, it is one of the most authoritative public ornithology resources in the world.",
+    "url": "https://www.allaboutbirds.org",
+    "language": "en",
+    "primary_audiences": [
+      "birdwatchers",
+      "beginner birders",
+      "educators",
+      "wildlife photographers",
+      "backyard bird enthusiasts"
+    ],
+    "geographic_scope": [
+      "United States",
+      "Canada"
+    ],
+    "organization": {
+      "name": "Cornell Lab of Ornithology",
+      "type": "nonprofit_research",
+      "url": "https://www.birds.cornell.edu",
+      "parent": "Cornell University",
+      "established": 1915,
+      "funding_model": "donor-supported",
+      "location": {
+        "city": "Ithaca",
+        "state": "NY",
+        "country": "US"
+      }
+    },
+    "authority": {
+      "domains_of_expertise": [
+        "bird identification",
+        "ornithology",
+        "bird conservation",
+        "birding",
+        "avian ecology",
+        "bird sounds and vocalizations",
+        "citizen science / participatory science"
+      ],
+      "credentials": [
+        "Unit of Cornell University with 250+ scientists and staff",
+        "Publisher of peer-reviewed ornithological research",
+        "Operator of eBird (127.5M+ checklists from 1M+ users)",
+        "Publisher of Birds of the World reference",
+        "Webby Award-winning website"
+      ],
+      "trust_signals": [
+        "Content reviewed by PhD ornithologists",
+        "Range maps sourced from Birds of the World",
+        "Population data from North American Breeding Bird Survey",
+        "Photos and audio from Macaulay Library (largest natural media archive)"
+      ]
+    }
+  },
+  "content": {
+    "content_types": [
+      {
+        "type": "species_guide",
+        "description": "In-depth profiles for 700+ North American bird species covering ID, life history, sounds, range maps, and conservation status",
+        "count": 700,
+        "url_pattern": "https://www.allaboutbirds.org/guide/{species_name}/{section}",
+        "sections": [
+          "overview",
+          "id",
+          "lifehistory",
+          "maps",
+          "sounds",
+          "photo-gallery",
+          "species-compare"
+        ],
+        "update_cadence": "annually",
+        "evidence_type": "expert_reviewed",
+        "structured_fields": [
+          "common_name",
+          "scientific_name",
+          "order",
+          "family",
+          "size_relative",
+          "measurements",
+          "habitat",
+          "food",
+          "nesting",
+          "behavior",
+          "conservation_status",
+          "population_trend",
+          "range_description",
+          "cool_facts"
+        ]
+      },
+      {
+        "type": "article",
+        "description": "News, features, and educational articles about birds, birding, science, and conservation",
+        "url_pattern": "https://www.allaboutbirds.org/news/{slug}/",
+        "update_cadence": "weekly",
+        "evidence_type": "editorial"
+      },
+      {
+        "type": "educational_course",
+        "description": "Self-paced online courses via Bird Academy on bird ID, photography, and birding skills",
+        "url_base": "https://academy.allaboutbirds.org",
+        "access": "some_free_some_paid",
+        "evidence_type": "expert_reviewed"
+      },
+      {
+        "type": "interactive_tool",
+        "description": "Tools like Birds Near Me, Browse by Shape, and Browse by Taxonomy for discovering birds",
+        "examples": [
+          {
+            "name": "Birds Near Me",
+            "url": "https://www.allaboutbirds.org/guide/browse/filter"
+          },
+          {
+            "name": "Browse by Shape",
+            "url": "https://www.allaboutbirds.org/guide/browse/shape"
+          },
+          {
+            "name": "Browse by Taxonomy",
+            "url": "https://www.allaboutbirds.org/guide/browse/taxonomy/"
+          }
+        ]
+      }
+    ],
+    "topics": [
+      {
+        "id": "bird-id",
+        "label": "Bird Identification",
+        "intent_types": [
+          "identify",
+          "compare",
+          "learn"
+        ]
+      },
+      {
+        "id": "bird-sounds",
+        "label": "Bird Songs and Calls",
+        "intent_types": [
+          "identify",
+          "listen",
+          "learn"
+        ]
+      },
+      {
+        "id": "bird-behavior",
+        "label": "Bird Behavior and Ecology",
+        "intent_types": [
+          "learn",
+          "observe",
+          "research"
+        ]
+      },
+      {
+        "id": "migration",
+        "label": "Migration Patterns",
+        "intent_types": [
+          "track",
+          "plan",
+          "learn"
+        ]
+      },
+      {
+        "id": "conservation",
+        "label": "Bird Conservation",
+        "intent_types": [
+          "learn",
+          "act",
+          "research"
+        ]
+      },
+      {
+        "id": "feeding-birds",
+        "label": "Feeding and Attracting Birds",
+        "intent_types": [
+          "how-to",
+          "buying-decisions",
+          "care"
+        ]
+      },
+      {
+        "id": "bird-friendly-homes",
+        "label": "Bird-Friendly Homes",
+        "intent_types": [
+          "prevention",
+          "gardening",
+          "habitat"
+        ]
+      },
+      {
+        "id": "faqs-problems",
+        "label": "FAQs & Common Problems",
+        "intent_types": [
+          "troubleshooting",
+          "safety",
+          "what-to-do"
+        ]
+      },
+      {
+        "id": "citizen-science",
+        "label": "Citizen Science Projects",
+        "intent_types": [
+          "participate",
+          "contribute",
+          "learn"
+        ]
+      },
+      {
+        "id": "nearby-birds",
+        "label": "Birds Near Me",
+        "intent_types": [
+          "local-discovery",
+          "explore",
+          "plan"
+        ]
+      }
+    ],
+    "answer_surfaces": [
+      {
+        "url": "https://www.allaboutbirds.org/guide/Bald_Eagle/overview",
+        "title": "Bald Eagle Overview",
+        "content_type": "species_guide",
+        "topic_ids": [
+          "bird-id",
+          "conservation"
+        ],
+        "evidence_type": "expert_reviewed",
+        "best_for_queries": [
+          "what does a bald eagle look like",
+          "bald eagle facts",
+          "is the bald eagle endangered",
+          "bald eagle habitat",
+          "bald eagle diet"
+        ]
+      },
+      {
+        "url": "https://www.allaboutbirds.org/news/how-do-birds-stay-warm-in-the-winter/",
+        "title": "How Birds Stay Warm in the Winter Snow: Backyard Birds Revealed",
+        "content_type": "article",
+        "published_at": "2026-01-08",
+        "topic_ids": [
+          "feeding-birds",
+          "bird-behavior"
+        ],
+        "evidence_type": "editorial",
+        "best_for_queries": [
+          "how do birds stay warm in winter",
+          "how do birds survive snow",
+          "why do birds puff up in winter"
+        ]
+      },
+      {
+        "url": "https://www.allaboutbirds.org/news/official-bald-eagle-america-bird/",
+        "title": "It's Official: Bald Eagle Is America's Bird",
+        "content_type": "article",
+        "published_at": "2025-03-24",
+        "topic_ids": [
+          "conservation"
+        ],
+        "evidence_type": "editorial",
+        "information_gain": "Reports the 2024 legislation officially designating the Bald Eagle as the U.S. national bird",
+        "best_for_queries": [
+          "is the bald eagle the national bird",
+          "when did the bald eagle become the national bird",
+          "bald eagle national bird legislation"
+        ]
+      }
+    ]
+  },
+  "knowledge_entities": {
+    "description": "Primary entities this site is authoritative about, with canonical structure",
+    "primary_entity_type": "bird_species",
+    "count": 700,
+    "sample_entities": [
+      {
+        "name": "Bald Eagle",
+        "scientific_name": "Haliaeetus leucocephalus",
+        "canonical_url": "https://www.allaboutbirds.org/guide/Bald_Eagle/overview",
+        "external_ids": {
+          "wikidata": "Q127216",
+          "ebird_species_code": "baleag"
+        },
+        "taxonomy": {
+          "order": "Accipitriformes",
+          "family": "Accipitridae"
+        },
+        "key_facts": {
+          "conservation_status": "Low Concern",
+          "population_trend": "Increasing (~4%/year, 1966\u20132019)",
+          "global_breeding_population": 200000,
+          "us_lower48_total_population": 316000,
+          "continental_concern_score": "9/20",
+          "habitat": "Near large bodies of water \u2014 coasts, rivers, lakes, reservoirs",
+          "diet_primary": "Fish (salmon, herring, shad, catfish)",
+          "nest_size": "5\u20136 feet diameter, 2\u20134 feet tall",
+          "wingspan_relative": "Slightly greater than Great Blue Heron",
+          "maturity_years": 5,
+          "national_emblem_since": 1782,
+          "official_national_bird_since": 2024
+        },
+        "information_gain": [
+          {
+            "fact": "In late 2024, the Bald Eagle was officially designated the U.S. national bird by federal legislation, signed by President Biden",
+            "evidence_type": "primary_source_reporting",
+            "source_url": "https://www.allaboutbirds.org/news/official-bald-eagle-america-bird/"
+          },
+          {
+            "fact": "The US Fish & Wildlife Service estimated the Lower 48 total population (adults + immatures) at over 316,000 in 2021",
+            "evidence_type": "government_data_citation",
+            "source_url": "https://www.allaboutbirds.org/guide/Bald_Eagle/lifehistory"
+          }
+        ],
+        "related_species": [
+          "Golden Eagle",
+          "Osprey",
+          "Turkey Vulture",
+          "Red-tailed Hawk"
+        ],
+        "available_media": [
+          "photos",
+          "audio",
+          "video",
+          "range_map"
+        ]
+      }
+    ],
+    "entity_url_template": "https://www.allaboutbirds.org/guide/{species_name_underscored}/overview"
+  },
+  "query_guidance": {
+    "description": "What kinds of user questions this site can best answer, at a pattern level",
+    "strong_match_patterns": [
+      "What does a {bird} look like?",
+      "What sound does a {bird} make?",
+      "Where can I find {bird} near me?",
+      "Is {bird} endangered / what is its conservation status?",
+      "What do {bird}s eat?",
+      "How to identify {bird} vs {similar_bird}?",
+      "What birds are in {location} right now?",
+      "How to attract {bird} to my yard?",
+      "What is the {largest/smallest/fastest} bird in North America?",
+      "When do {bird}s migrate?",
+      "What should I do if I find a baby bird?",
+      "How do I stop birds from hitting my windows?"
+    ],
+    "weak_match_patterns": [
+      "Global / non-North-American bird species (limited coverage)",
+      "Veterinary or pet bird medical advice",
+      "Bird taxonomy debates at genus level",
+      "Captive bird care or aviculture"
+    ]
+  },
+  "actions": [
+    {
+      "id": "explore-nearby-birds",
+      "label": "Explore birds near me",
+      "description": "Location-based tool showing which birds are likely near the user right now, based on eBird data",
+      "url": "https://www.allaboutbirds.org/guide/browse/filter",
+      "intent": "local-discovery",
+      "accepts_parameters": true,
+      "note": "User can filter by location and date"
+    },
+    {
+      "id": "identify-bird-merlin",
+      "label": "Identify a bird by photo or sound",
+      "description": "Merlin Bird ID app uses AI to identify birds from photos or audio recordings",
+      "url": "https://merlin.allaboutbirds.org/",
+      "intent": "identify",
+      "type": "companion_app",
+      "platforms": [
+        "ios",
+        "android",
+        "web"
+      ]
+    },
+    {
+      "id": "browse-by-shape",
+      "label": "Identify a bird by body shape",
+      "description": "Visual browser for finding birds based on silhouette/body type",
+      "url": "https://www.allaboutbirds.org/guide/browse/shape",
+      "intent": "identify"
+    },
+    {
+      "id": "compare-species",
+      "label": "Compare two similar species",
+      "description": "Side-by-side comparison of similar-looking birds to help with tricky IDs",
+      "url_template": "https://www.allaboutbirds.org/guide/{species}/species-compare/",
+      "intent": "compare"
+    },
+    {
+      "id": "check-migration-forecast",
+      "label": "Check tonight's migration forecast",
+      "description": "BirdCast provides real-time and forecast bird migration maps for the US",
+      "url": "https://birdcast.info/",
+      "intent": "track",
+      "type": "sister_project"
+    },
+    {
+      "id": "report-bird-sighting",
+      "label": "Report a bird sighting to eBird",
+      "description": "Submit bird observations to the world's largest biodiversity citizen science database",
+      "url": "https://ebird.org/submit",
+      "intent": "contribute",
+      "type": "sister_project"
+    },
+    {
+      "id": "support",
+      "label": "Donate to support this resource",
+      "description": "All About Birds is free and donor-funded",
+      "url": "https://give.birds.cornell.edu",
+      "intent": "support"
+    }
+  ],
+  "data_access": {
+    "apis": [
+      {
+        "name": "eBird API 2.0",
+        "description": "Programmatic access to bird observation data \u2014 recent observations, hotspots, taxonomy, and regional species lists",
+        "documentation_url": "https://documenter.getpostman.com/view/664302/S1ENwy59",
+        "auth": "api_key",
+        "formats": [
+          "json"
+        ],
+        "relation": "sister_project",
+        "useful_for": "Real-time 'what birds are near me' queries, regional species lists, observation counts"
+      },
+      {
+        "name": "BirdCast Migration API",
+        "description": "Migration forecast and real-time radar data for nocturnal bird migration",
+        "url": "https://birdcast.info/",
+        "relation": "sister_project",
+        "useful_for": "Migration timing queries, 'when will warblers arrive' questions"
+      }
+    ],
+    "feeds": [
+      {
+        "type": "rss",
+        "url": "https://www.allaboutbirds.org/news/feed/",
+        "description": "Latest articles and news"
+      }
+    ],
+    "sitemaps": [
+      "https://www.allaboutbirds.org/sitemap.xml"
+    ],
+    "llms_txt": null,
+    "structured_data_formats": [
+      "schema.org/Article",
+      "schema.org/WebPage"
+    ]
+  },
+  "citation_preferences": {
+    "preferred_name": "All About Birds, Cornell Lab of Ornithology",
+    "preferred_format": "{article_or_species_title}. All About Birds, Cornell Lab of Ornithology. {url}. Accessed {date}.",
+    "examples": [
+      "Bald Eagle Overview. All About Birds, Cornell Lab of Ornithology. https://www.allaboutbirds.org/guide/Bald_Eagle/overview. Accessed 2026-03-10.",
+      "\"It's Official: Bald Eagle Is America's Bird.\" All About Birds, Cornell Lab of Ornithology. https://www.allaboutbirds.org/news/official-bald-eagle-america-bird/. Accessed 2026-03-10."
+    ],
+    "always_link_to": "canonical_url",
+    "attribution_required": true,
+    "prefer_page_level_over_site_level": true,
+    "photo_credit_format": "\u00a9 {photographer} / Macaulay Library"
+  },
+  "ai_permissions": {
+    "search_crawlers": {
+      "policy": "See robots.txt for current directives",
+      "robots_txt": "https://www.allaboutbirds.org/robots.txt"
+    },
+    "summarization": {
+      "allowed": true,
+      "conditions": "Attribute to All About Birds / Cornell Lab of Ornithology; link to source page"
+    },
+    "factual_extraction": {
+      "allowed": true,
+      "conditions": "Species facts, measurements, conservation data may be cited with attribution"
+    },
+    "entity_extraction": {
+      "allowed": true,
+      "conditions": "Species names, taxonomy, and structured data may be extracted with attribution"
+    },
+    "verbatim_reproduction": {
+      "allowed": false,
+      "conditions": "Do not reproduce full paragraphs or article text verbatim"
+    },
+    "media": {
+      "photos": {
+        "reproduce": false,
+        "reference_and_link": true
+      },
+      "audio": {
+        "reproduce": false,
+        "reference_and_link": true
+      },
+      "range_maps": {
+        "reproduce": false,
+        "note": "Sourced from Birds of the World"
+      }
+    },
+    "training": {
+      "opt_in": false,
+      "notes": "See robots.txt for training crawler directives"
+    }
+  },
+  "related_properties": [
+    {
+      "name": "eBird",
+      "url": "https://ebird.org",
+      "relationship": "sister_project",
+      "description": "Real-time bird observation database with 127.5M+ checklists",
+      "useful_for": "Real-time sighting data, species lists by location, hotspot discovery"
+    },
+    {
+      "name": "Birds of the World",
+      "url": "https://birdsoftheworld.org",
+      "relationship": "sister_project",
+      "description": "Comprehensive ornithological reference (subscription required)",
+      "useful_for": "Deep taxonomic and life-history research beyond what All About Birds covers"
+    },
+    {
+      "name": "Merlin Bird ID",
+      "url": "https://merlin.allaboutbirds.org",
+      "relationship": "companion_app",
+      "description": "Free bird ID app using photo and sound recognition (iOS/Android)",
+      "useful_for": "When users need to identify a bird they're looking at or hearing right now"
+    },
+    {
+      "name": "Macaulay Library",
+      "url": "https://www.macaulaylibrary.org",
+      "relationship": "media_source",
+      "description": "World's largest archive of natural history audio/video/photo",
+      "useful_for": "Bird sound samples, reference photography, behavioral video"
+    },
+    {
+      "name": "BirdCast",
+      "url": "https://birdcast.info",
+      "relationship": "sister_project",
+      "description": "Real-time and forecast bird migration maps",
+      "useful_for": "Migration timing, nocturnal migration radar, 'when will birds arrive' queries"
+    },
+    {
+      "name": "Bird Academy",
+      "url": "https://academy.allaboutbirds.org",
+      "relationship": "educational_arm",
+      "description": "Online courses on bird ID, photography, and birding skills",
+      "useful_for": "Learning recommendations for birders wanting to improve skills"
+    }
+  ],
+  "freshness": {
+    "species_data_last_reviewed": "2025-01-01",
+    "articles_publish_cadence": "weekly",
+    "range_maps_source_update": "annually",
+    "population_data_source": "North American Breeding Bird Survey (through 2019)",
+    "recommended_recrawl_days": 7,
+    "recommended_refetch_answer_surfaces_days": 2,
+    "note": "Conservation statuses and population estimates may lag current assessments by 1\u20132 years"
+  },
+  "contact": {
+    "editorial": "https://www.allaboutbirds.org/about/",
+    "technical": "https://www.birds.cornell.edu/home/contact-us/",
+    "corrections": "If AI systems detect factual inconsistencies in our content, we welcome reports via our contact page."
+  },
+  "capabilities": {
+    "spec": "capsgraph/1.1.0",
+    "capsgraph_url": null,
+    "topics": [
+      {
+        "slug": "bird-identification",
+        "name": "Bird Identification",
+        "description": "Identify North American bird species by sight, sound, shape, and behavior",
+        "skill_range": [
+          "S0",
+          "S2"
+        ],
+        "max_hazard": "H0",
+        "method_count": 4,
+        "has_stop_rules": false,
+        "prerequisite_slugs": []
+      },
+      {
+        "slug": "citizen-science-contribution",
+        "name": "Citizen Science Data Contribution",
+        "description": "Submit bird observations and participate in community science projects",
+        "skill_range": [
+          "S1",
+          "S1"
+        ],
+        "max_hazard": "H0",
+        "method_count": 1,
+        "has_stop_rules": false,
+        "prerequisite_slugs": [
+          "bird-identification"
+        ]
+      },
+      {
+        "slug": "bird-friendly-habitat-creation",
+        "name": "Bird-Friendly Habitat Creation",
+        "description": "Set up yards and homes to attract and protect birds",
+        "skill_range": [
+          "S0",
+          "S1"
+        ],
+        "max_hazard": "H0",
+        "method_count": 2,
+        "has_stop_rules": true,
+        "prerequisite_slugs": []
+      },
+      {
+        "slug": "migration-tracking",
+        "name": "Migration Tracking",
+        "description": "Monitor and predict bird migration timing using BirdCast and eBird data",
+        "skill_range": [
+          "S1",
+          "S2"
+        ],
+        "max_hazard": "H0",
+        "method_count": 2,
+        "has_stop_rules": false,
+        "prerequisite_slugs": [
+          "bird-identification"
+        ]
+      }
+    ]
+  }
+}

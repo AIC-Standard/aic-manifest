@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aic-manifest.org/schema/v2.0.0/aic.json",
+  "title": "AIC Manifest",
+  "description": "AI + Capabilities site manifest. Declares identity, authority, content structure, permissions, and citation preferences for AI agent discovery.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "spec_version",
+    "generated",
+    "identity",
+    "content",
+    "query_guidance",
+    "ai_permissions",
+    "freshness",
+    "contact",
+    "capabilities"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "https://aic-manifest.org/schema/v2.0.0/aic.json",
+      "description": "Schema URL for this manifest version."
+    },
+    "spec_version": {
+      "type": "string",
+      "const": "2.0.0",
+      "description": "Specification version."
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp of when this manifest was generated."
+    },
+    "identity": {
+      "type": "object",
+      "required": ["name", "short_description", "url"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable site or property name."
+        },
+        "short_description": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "One-line description of the site."
+        },
+        "long_description": {
+          "type": "string",
+          "description": "Extended description of the site's purpose and scope."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Canonical URL of the site."
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary language (BCP-47 code)."
+        },
+        "primary_audiences": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Target audience segments."
+        },
+        "geographic_scope": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Geographic regions covered."
+        },
+        "organization": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "type": { "type": "string" },
+            "url": { "type": "string", "format": "uri" },
+            "parent": { "type": "string" },
+            "established": { "type": "integer" },
+            "funding_model": { "type": "string" },
+            "location": { "type": "object" }
+          }
+        },
+        "authority": {
+          "type": "object",
+          "properties": {
+            "domains_of_expertise": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "credentials": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "trust_signals": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "content_types": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": { "type": "string" },
+              "description": { "type": "string" },
+              "count": { "type": "integer" },
+              "url_pattern": { "type": "string" },
+              "update_cadence": { "type": "string" },
+              "evidence_type": { "type": "string" }
+            }
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "intent_types": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        },
+        "answer_surfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url", "title", "best_for_queries"],
+            "properties": {
+              "url": { "type": "string", "format": "uri" },
+              "title": { "type": "string" },
+              "content_type": { "type": "string" },
+              "topic_ids": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "evidence_type": { "type": "string" },
+              "best_for_queries": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "information_gain": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "knowledge_entities": {
+      "type": "object",
+      "description": "Structured facts about core entities with external ID mapping.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "canonical_url": { "type": "string", "format": "uri" },
+          "url_template": { "type": "string" },
+          "external_ids": { "type": "object" },
+          "key_facts": { "type": "object" },
+          "information_gain": {
+            "type": "array",
+            "items": { "type": "object" }
+          },
+          "available_media": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "query_guidance": {
+      "type": "object",
+      "required": ["strong_match_patterns"],
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Brief summary of what this site is best at answering."
+        },
+        "strong_match_patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Query patterns where this site is a strong authority. Use {placeholder} syntax."
+        },
+        "weak_match_patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Query types this site does NOT cover well. Honest gaps."
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "url_template": { "type": "string" },
+          "intent": { "type": "string" },
+          "type": { "type": "string" },
+          "accepts_parameters": { "type": "boolean" },
+          "platforms": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "data_access": {
+      "type": "object",
+      "properties": {
+        "apis": { "type": "array" },
+        "feeds": { "type": "array" },
+        "sitemaps": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        },
+        "llms_txt": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "structured_data_formats": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "citation_preferences": {
+      "type": "object",
+      "properties": {
+        "preferred_name": { "type": "string" },
+        "preferred_format": { "type": "string" },
+        "examples": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "always_link_to": { "type": "string" },
+        "attribution_required": { "type": "boolean" },
+        "prefer_page_level_over_site_level": { "type": "boolean" }
+      }
+    },
+    "ai_permissions": {
+      "type": "object",
+      "properties": {
+        "search_crawlers": { "type": "object" },
+        "summarization": {
+          "type": "object",
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "conditions": { "type": "string" }
+          }
+        },
+        "factual_extraction": {
+          "type": "object",
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "conditions": { "type": "string" }
+          }
+        },
+        "entity_extraction": {
+          "type": "object",
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "conditions": { "type": "string" }
+          }
+        },
+        "verbatim_reproduction": {
+          "type": "object",
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "conditions": { "type": "string" }
+          }
+        },
+        "media": { "type": "object" },
+        "training": {
+          "type": "object",
+          "properties": {
+            "opt_in": { "type": "boolean" },
+            "notes": { "type": "string" }
+          }
+        }
+      }
+    },
+    "related_properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "relationship": { "type": "string" },
+          "description": { "type": "string" },
+          "useful_for": { "type": "string" }
+        }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "properties": {
+        "recommended_recrawl_days": { "type": "integer" },
+        "recommended_refetch_answer_surfaces_days": { "type": "integer" },
+        "note": { "type": "string" }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "editorial": { "type": "string" },
+        "technical": { "type": "string" },
+        "corrections": { "type": "string" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "Shorthand capability index derived from capsgraph.json. Can be empty {} if no capsgraph is linked."
+    }
+  },
+  "additionalProperties": false
+}
