@@ -1,0 +1,17 @@
+{
+  "name": "aic-manifest",
+  "private": true,
+  "type": "module",
+  "description": "The aic.json specification, its JSON Schema, and the aic-manifest.org site.",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "deploy": "npm test && npm run build && cf deploy dist"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "cf": "^1.2.0",
+    "marked": "^15.0.0"
+  }
+}
