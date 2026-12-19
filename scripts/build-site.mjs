@@ -19,8 +19,8 @@ const SITE = "https://aic-manifest.org";
 const VERSION = "2.0.0";
 const SCHEMA_PATH = `/schema/v${VERSION}/aic.json`;
 const REPO_URL = "https://github.com/AIC-Standard/aic-manifest";
-/** The repository is private until its first public release. While false, the site links to nothing on GitHub. */
-const REPO_PUBLIC = false;
+/** Whether the site links to the GitHub repository (public since 2026-12-19). */
+const REPO_PUBLIC = true;
 
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
