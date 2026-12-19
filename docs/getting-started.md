@@ -6,12 +6,6 @@ aic.json is a site-level manifest that tells AI agents who you are, what you're 
 
 ## Creating your manifest
 
-### Option A: Use the generator
-
-The [capsgraph generator](https://capsgraph.com) can auto-generate an aic.json from any URL. It analyzes your site's content and produces a complete manifest.
-
-### Option B: Create manually
-
 Start with this minimal template:
 
 ```json
