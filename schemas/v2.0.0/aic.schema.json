@@ -157,21 +157,31 @@
     },
     "knowledge_entities": {
       "type": "object",
-      "description": "Structured facts about core entities with external ID mapping.",
-      "additionalProperties": {
-        "type": "object",
-        "properties": {
-          "canonical_url": { "type": "string", "format": "uri" },
-          "url_template": { "type": "string" },
-          "external_ids": { "type": "object" },
-          "key_facts": { "type": "object" },
-          "information_gain": {
-            "type": "array",
-            "items": { "type": "object" }
-          },
-          "available_media": {
-            "type": "array",
-            "items": { "type": "string" }
+      "description": "Structured facts about the site's core entities, with cross-references for knowledge graph linking.",
+      "properties": {
+        "description": { "type": "string" },
+        "primary_entity_type": { "type": ["string", "null"] },
+        "count": { "type": "integer", "minimum": 0 },
+        "entity_url_template": { "type": "string" },
+        "sample_entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "canonical_url": { "type": "string", "format": "uri" },
+              "external_ids": { "type": "object" },
+              "key_facts": { "type": "object" },
+              "information_gain": {
+                "type": "array",
+                "items": { "type": "object" }
+              },
+              "available_media": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
           }
         }
       }

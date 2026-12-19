@@ -6,7 +6,7 @@ aic.json is an open standard that lets website owners declare their identity, au
 
 ## Quick start
 
-1. Generate your `aic.json` using the [generator tool](https://aic-manifest.org) or create one manually
+1. Write your `aic.json`, starting from the minimal template in the [getting-started guide](docs/getting-started.md)
 2. Add it to your site:
 
 ```html
@@ -67,4 +67,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes to the spec, r
 - Website: [aic-manifest.org](https://aic-manifest.org)
 - Specification: [spec/AIC_SPEC.md](spec/AIC_SPEC.md)
 - JSON Schema: [schemas/v2.0.0/aic.schema.json](schemas/v2.0.0/aic.schema.json)
-- Example: [examples/aic-allaboutbirds.json](examples/aic-allaboutbirds.json)
+- Example: [examples/aic-allaboutbirds.json](examples/aic-allaboutbirds.json) (illustrative; not published by the site it describes)

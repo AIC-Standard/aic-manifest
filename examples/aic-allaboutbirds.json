@@ -2,7 +2,6 @@
   "$schema": "https://aic-manifest.org/schema/v2.0.0/aic.json",
   "spec_version": "2.0.0",
   "generated": "2026-03-10T00:00:00Z",
-  "_comment": "Canonical location: /.well-known/aic.json",
   "identity": {
     "name": "All About Birds",
     "short_description": "Free online bird guide and birding resource from the Cornell Lab of Ornithology",

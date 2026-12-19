@@ -77,7 +77,7 @@ This works with any hosting platform — Vercel, Netlify, GitHub Pages, WordPres
 
 ### Method 2: .well-known directory (IANA standard)
 
-Place the file at `/.well-known/aic.json`. This follows [RFC 8615](https://www.iana.org/assignments/well-known-uris/), the same standard used by `security.txt`, Let's Encrypt, and Apple app associations. AI agents check this path automatically.
+Place the file at `/.well-known/aic.json`. This follows [RFC 8615](https://www.iana.org/assignments/well-known-uris/), the same standard used by `security.txt`, Let's Encrypt, and Apple app associations.
 
 For frameworks with a `public/` directory (Next.js, Vite, etc.):
 ```
@@ -92,12 +92,12 @@ There's no conflict — you can publish via both methods. The link tag guarantee
 
 ## Validating your manifest
 
-Validate against the [JSON Schema](../schemas/v2.0.0/aic.schema.json) or use the online validator at [aic-manifest.org](https://aic-manifest.org).
+Validate against the [JSON Schema](../schemas/v2.0.0/aic.schema.json) with any JSON Schema validator that supports draft 2020-12. The schema is published at `https://aic-manifest.org/schema/v2.0.0/aic.json`, the address a manifest names in `$schema`.
 
 Required top-level fields: `$schema`, `spec_version`, `generated`, `identity`, `content`, `query_guidance`, `ai_permissions`, `freshness`, `contact`, `capabilities`.
 
 ## Next steps
 
 - Read the [full specification](../spec/AIC_SPEC.md) to understand all 12 sections
-- See a [complete real-world example](../examples/aic-allaboutbirds.json) from Cornell Lab of Ornithology
-- Learn about [capsgraph.json](https://github.com/anthropics/capsgraph) for actionable capability mapping
+- See a [complete example](../examples/aic-allaboutbirds.json): an illustrative manifest written for allaboutbirds.org, not published by the Cornell Lab of Ornithology
+- Learn about capsgraph.json for actionable capability mapping
